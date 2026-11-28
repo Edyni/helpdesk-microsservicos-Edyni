@@ -18,5 +18,24 @@ services:
     cap_drop:
       - ALL
 
+  # Serviço de Inventário: sem "ports", só é acessível de dentro do Docker
+  inventario:
+    build: ./servicos/inventario
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      DADOS_EXEMPLO: ${DADOS_EXEMPLO:-1}
+    volumes:
+      - dados_inventario:/dados
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
 volumes:
   dados:
+  dados_inventario:
