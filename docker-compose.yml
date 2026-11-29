@@ -1,15 +1,13 @@
 services:
-  helpdesk:
-    build: .
+  # Gateway: a única porta aberta do sistema
+  gateway:
+    build: ./servicos/gateway
     ports:
       - "127.0.0.1:8000:8000"   # só acessível pelo próprio computador
-    env_file:
-      - path: .env
-        required: false
     environment:
-      DADOS_EXEMPLO: ${DADOS_EXEMPLO:-1}
-    volumes:
-      - dados:/dados
+      URL_USUARIOS: http://usuarios:8000
+      URL_INVENTARIO: http://inventario:8000
+      URL_CHAMADOS: http://chamados:8000
     read_only: true
     tmpfs:
       - /tmp
@@ -73,7 +71,6 @@ services:
       - ALL
 
 volumes:
-  dados:
   dados_inventario:
   dados_usuarios:
   dados_chamados:
