@@ -35,7 +35,25 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    # Serviço de Usuários: cadastro e login, também sem "ports"
+  usuarios:
+    build: ./servicos/usuarios
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      DADOS_EXEMPLO: ${DADOS_EXEMPLO:-1}
+    volumes:
+      - dados_usuarios:/dados
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
 
 volumes:
   dados:
   dados_inventario:
+  dados_usuarios:
