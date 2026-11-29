@@ -8,6 +8,12 @@ permissions:
 jobs:
   testes:
     runs-on: ubuntu-latest
+    # Um trabalho para cada serviço: a falha de um não cancela os outros
+    strategy:
+      fail-fast: false
+      matrix:
+        servico: [gateway, usuarios, inventario, chamados]
+    name: ${{ matrix.servico }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -17,6 +23,7 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-dev.txt
       - name: Testes (inclui testes de segurança)
-        run: pytest -q
+        working-directory: servicos/${{ matrix.servico }}
+        run: python -m pytest -q
       - name: Dependências com falhas conhecidas
-        run: pip-audit -r requirements.txt
+        run: pip-audit -r servicos/${{ matrix.servico }}/requirements.txt
