@@ -1,6 +1,6 @@
 # HelpDesk TI · versão em microsserviços
 
-**Vídeo de demonstração:** COLE_AQUI_O_LINK_DO_VIDEO
+**Vídeo de demonstração:** https://youtu.be/IutKZ7AAmuw
 
 Sistema de chamados de TI em **Python + FastAPI**. Era um monólito (uma aplicação e um banco) e foi
 separado em três serviços independentes, atrás de um API Gateway.
